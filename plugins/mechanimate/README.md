@@ -36,4 +36,4 @@ To try it without installing: `claude --plugin-dir "C:\path\to\mechanimate\plugi
 Rounded and faceted armour, closed joints with drums, discs and real pistons, a solid waist, a comparison with the sheet zone by zone, and a stop at each approval.
 Two legs, two arms, a head. No wheels or four legs, no shooting, jumping or running clip, no painted textures.
 
-PolyForm Noncommercial 1.0.0, see `LICENSE.md`. `LICENSE-THIRD-PARTY` covers a few helpers of the library adapted from another project.
+PolyForm Noncommercial 1.0.0, plus a permission to sell games and other works made with it if you credit it: see `LICENSE.md`. `LICENSE-THIRD-PARTY` covers a few helpers of the library adapted from another project.

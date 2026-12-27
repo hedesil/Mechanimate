@@ -73,3 +73,13 @@ The **licensor** is the individual or entity offering these terms, and the **sof
 **Your licenses** are all the licenses granted to you for the software under these terms.
 
 **Use** means anything you do with the software requiring one of your licenses.
+
+---
+
+# Additional permission from the author: games and other works
+
+This section is not part of the PolyForm license. It adds a permission to it.
+
+You may also use Mechanimate to make machines for commercial works, such as games, videos or prints, and sell those works. They may include the machines and the Godot files that Mechanimate generates for them. Credit is required: "Made with Mechanimate by Hedesil (https://github.com/hedesil/Mechanimate)".
+
+This does not allow selling Mechanimate itself, or a modified version of it, or offering it as a paid product or service.

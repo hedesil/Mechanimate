@@ -82,6 +82,11 @@ What it does in each stage: [plugins/mechanimate/README.md](plugins/mechanimate/
 
 ## Licence
 
-By [Hedesil](https://github.com/hedesil). Free to use, change and share for noncommercial purposes, keeping the notice with the author's name: [PolyForm Noncommercial 1.0.0](LICENSE.md). For commercial use, ask first.
+By [Hedesil](https://github.com/hedesil).
+
+- **Your machines are for your projects, paid ones included.** You can sell a game, a video or a print with machines made with Mechanimate, if you credit it: "Made with Mechanimate by Hedesil (https://github.com/hedesil/Mechanimate)".
+- **The plugin itself is not for sale.** You can use, change and share it for noncommercial purposes, keeping the notice with the author's name. For any other commercial use, ask first.
+
+The full terms are in [LICENSE.md](LICENSE.md): PolyForm Noncommercial 1.0.0 with an additional permission.
 
 A few helpers are adapted from [AnyMachine](https://github.com/apekshik/anymachine), which is MIT: see [LICENSE-THIRD-PARTY](plugins/mechanimate/LICENSE-THIRD-PARTY).
