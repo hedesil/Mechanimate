@@ -1,0 +1,23 @@
+{
+  "name": "mechanimate",
+  "displayName": "Mechanimate",
+  "version": "0.2.4",
+  "description": "Makes original bipedal mechas and robots from a concept sheet: a jointed Blender model, 14 walking and turning clips, automatic checks and a playable Godot scene.",
+  "author": { "name": "Hedesil", "url": "https://github.com/hedesil" },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "keywords": ["blender", "godot", "mecha", "robot", "3d", "animation"],
+  "userConfig": {
+    "blender_path": {
+      "type": "string",
+      "title": "Blender program (optional)",
+      "description": "Full path of the Blender program, for example C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe. Leave it empty to look in the usual places.",
+      "default": ""
+    },
+    "godot_path": {
+      "type": "string",
+      "title": "Godot program (optional)",
+      "description": "Full path of the Godot program (standard version, not .NET). On Windows Godot has no usual place, so it normally has to be given here.",
+      "default": ""
+    }
+  }
+}

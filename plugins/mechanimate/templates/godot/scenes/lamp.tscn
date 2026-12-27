@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="metal"]
+albedo_color = Color(0.25, 0.27, 0.3, 1)
+
+[sub_resource type="CylinderMesh" id="pole"]
+material = SubResource("metal")
+top_radius = 0.07
+bottom_radius = 0.11
+height = 7.0
+
+[sub_resource type="BoxMesh" id="arm"]
+material = SubResource("metal")
+size = Vector3(1.8, 0.12, 0.3)
+
+[node name="Lamp" type="Node3D"]
+
+[node name="Pole" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+mesh = SubResource("pole")
+
+[node name="Arm" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 7, 0)
+mesh = SubResource("arm")

@@ -1,0 +1,412 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/gear.tscn" id="gear"]
+[ext_resource type="PackedScene" path="res://scenes/building.tscn" id="building"]
+[ext_resource type="PackedScene" path="res://scenes/human.tscn" id="human"]
+[ext_resource type="PackedScene" path="res://scenes/lamp.tscn" id="lamp"]
+[ext_resource type="Script" path="res://scripts/camera_rig.gd" id="camera"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="hud"]
+[ext_resource type="Shader" path="res://shaders/ground.gdshader" id="ground"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_material"]
+sky_top_color = Color(0.27, 0.45, 0.7, 1)
+sky_horizon_color = Color(0.72, 0.79, 0.85, 1)
+ground_bottom_color = Color(0.42, 0.42, 0.4, 1)
+ground_horizon_color = Color(0.72, 0.79, 0.85, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_material")
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.72, 0.72, 0.74, 1)
+ambient_light_sky_contribution = 0.35
+ambient_light_energy = 0.85
+tonemap_mode = 2
+ssao_enabled = true
+ssao_radius = 2.5
+ssao_intensity = 1.5
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.72, 0.79, 0.85, 1)
+fog_density = 0.85
+fog_sky_affect = 0.0
+fog_depth_begin = 150.0
+fog_depth_end = 480.0
+
+[sub_resource type="ShaderMaterial" id="ground_material"]
+shader = ExtResource("ground")
+
+[sub_resource type="PlaneMesh" id="ground_mesh"]
+material = SubResource("ground_material")
+size = Vector2(1000, 1000)
+
+[sub_resource type="WorldBoundaryShape3D" id="ground_shape"]
+
+[sub_resource type="StandardMaterial3D" id="paint0"]
+albedo_color = Color(0.62, 0.2, 0.14, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="container0"]
+material = SubResource("paint0")
+size = Vector3(6.06, 2.59, 2.44)
+
+[sub_resource type="StandardMaterial3D" id="paint1"]
+albedo_color = Color(0.16, 0.36, 0.46, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="container1"]
+material = SubResource("paint1")
+size = Vector3(6.06, 2.59, 2.44)
+
+[sub_resource type="StandardMaterial3D" id="paint2"]
+albedo_color = Color(0.72, 0.55, 0.18, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="container2"]
+material = SubResource("paint2")
+size = Vector3(6.06, 2.59, 2.44)
+
+[sub_resource type="BoxShape3D" id="container_shape"]
+size = Vector3(6.06, 2.59, 2.44)
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.05, 0.07, 0.1, 0.6)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="SystemFont" id="mono"]
+font_names = PackedStringArray("Consolas", "monospace")
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-48, 38, 0)
+light_color = Color(1, 0.95, 0.87, 1)
+light_energy = 1.5
+shadow_enabled = true
+directional_shadow_blend_splits = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("ground_mesh")
+
+[node name="Shape" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("ground_shape")
+
+[node name="Buildings" type="Node3D" parent="."]
+
+[node name="LowLeft" parent="Buildings" instance=ExtResource("building")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -29, 0, -30)
+size = Vector3(18, 10.2, 22)
+wall = Color(0.66, 0.6, 0.52, 1)
+
+[node name="TallRight" parent="Buildings" instance=ExtResource("building")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 30, 0, -28)
+size = Vector3(20, 27.2, 20)
+wall = Color(0.55, 0.57, 0.6, 1)
+
+[node name="PassageTall" parent="Buildings" instance=ExtResource("building")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -22.5, 0, -80)
+size = Vector3(24, 23.8, 22)
+wall = Color(0.7, 0.66, 0.6, 1)
+
+[node name="PassageLow" parent="Buildings" instance=ExtResource("building")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 20.5, 0, -80)
+size = Vector3(20, 13.6, 22)
+wall = Color(0.58, 0.48, 0.42, 1)
+
+[node name="Tower" parent="Buildings" instance=ExtResource("building")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -62, 0, -40)
+size = Vector3(20, 40.8, 24)
+wall = Color(0.55, 0.57, 0.6, 1)
+
+[node name="SameHeight" parent="Buildings" instance=ExtResource("building")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 62, 0, -72)
+size = Vector3(22, 17, 18)
+wall = Color(0.66, 0.6, 0.52, 1)
+
+[node name="EndBlock" parent="Buildings" instance=ExtResource("building")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, -150)
+size = Vector3(46, 20.4, 18)
+wall = Color(0.58, 0.48, 0.42, 1)
+
+[node name="Shed" parent="Buildings" instance=ExtResource("building")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -42, 0, 34)
+size = Vector3(16, 6.8, 12)
+wall = Color(0.7, 0.66, 0.6, 1)
+
+[node name="BackBlock" parent="Buildings" instance=ExtResource("building")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 44, 0, 42)
+size = Vector3(24, 17, 16)
+wall = Color(0.58, 0.48, 0.42, 1)
+
+[node name="Far1" parent="Buildings" instance=ExtResource("building")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -120, 0, -140)
+size = Vector3(30, 51, 30)
+wall = Color(0.55, 0.57, 0.6, 1)
+
+[node name="Far2" parent="Buildings" instance=ExtResource("building")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 110, 0, -160)
+size = Vector3(34, 37.4, 30)
+wall = Color(0.7, 0.66, 0.6, 1)
+
+[node name="Far3" parent="Buildings" instance=ExtResource("building")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -140, 0, 20)
+size = Vector3(30, 27.2, 40)
+wall = Color(0.66, 0.6, 0.52, 1)
+
+[node name="Far4" parent="Buildings" instance=ExtResource("building")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 130, 0, 0)
+size = Vector3(28, 47.6, 28)
+wall = Color(0.55, 0.57, 0.6, 1)
+
+[node name="Far5" parent="Buildings" instance=ExtResource("building")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 20, 0, 150)
+size = Vector3(60, 23.8, 26)
+wall = Color(0.7, 0.66, 0.6, 1)
+
+[node name="Far6" parent="Buildings" instance=ExtResource("building")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -70, 0, 130)
+size = Vector3(30, 34, 30)
+wall = Color(0.58, 0.48, 0.42, 1)
+
+[node name="Far7" parent="Buildings" instance=ExtResource("building")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 40, 0, -240)
+size = Vector3(40, 61.2, 34)
+wall = Color(0.55, 0.57, 0.6, 1)
+
+[node name="Containers" type="Node3D" parent="."]
+
+[node name="Container1" type="StaticBody3D" parent="Containers"]
+transform = Transform3D(0.99027, 0, 0.13917, 0, 1, 0, -0.13917, 0, 0.99027, 13, 1.295, -9)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Containers/Container1"]
+mesh = SubResource("container0")
+
+[node name="Shape" type="CollisionShape3D" parent="Containers/Container1"]
+shape = SubResource("container_shape")
+
+[node name="Container2" type="StaticBody3D" parent="Containers"]
+transform = Transform3D(0.99027, 0, 0.13917, 0, 1, 0, -0.13917, 0, 0.99027, 13.3, 3.885, -9)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Containers/Container2"]
+mesh = SubResource("container1")
+
+[node name="Shape" type="CollisionShape3D" parent="Containers/Container2"]
+shape = SubResource("container_shape")
+
+[node name="Container3" type="StaticBody3D" parent="Containers"]
+transform = Transform3D(0.99756, 0, -0.069756, 0, 1, 0, 0.069756, 0, 0.99756, 20, 1.295, -8)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Containers/Container3"]
+mesh = SubResource("container2")
+
+[node name="Shape" type="CollisionShape3D" parent="Containers/Container3"]
+shape = SubResource("container_shape")
+
+[node name="Container4" type="StaticBody3D" parent="Containers"]
+transform = Transform3D(0.99863, 0, 0.052336, 0, 1, 0, -0.052336, 0, 0.99863, 14, 1.295, -13)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Containers/Container4"]
+mesh = SubResource("container2")
+
+[node name="Shape" type="CollisionShape3D" parent="Containers/Container4"]
+shape = SubResource("container_shape")
+
+[node name="Container5" type="StaticBody3D" parent="Containers"]
+transform = Transform3D(0.17365, 0, 0.98481, 0, 1, 0, -0.98481, 0, 0.17365, -15, 1.295, 8)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Containers/Container5"]
+mesh = SubResource("container1")
+
+[node name="Shape" type="CollisionShape3D" parent="Containers/Container5"]
+shape = SubResource("container_shape")
+
+[node name="Container6" type="StaticBody3D" parent="Containers"]
+transform = Transform3D(0.10453, 0, 0.99452, 0, 1, 0, -0.99452, 0, 0.10453, -18.5, 1.295, 8)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Containers/Container6"]
+mesh = SubResource("container0")
+
+[node name="Shape" type="CollisionShape3D" parent="Containers/Container6"]
+shape = SubResource("container_shape")
+
+[node name="Container7" type="StaticBody3D" parent="Containers"]
+transform = Transform3D(0.17365, 0, 0.98481, 0, 1, 0, -0.98481, 0, 0.17365, -15.2, 3.885, 8)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Containers/Container7"]
+mesh = SubResource("container0")
+
+[node name="Shape" type="CollisionShape3D" parent="Containers/Container7"]
+shape = SubResource("container_shape")
+
+[node name="Container8" type="StaticBody3D" parent="Containers"]
+transform = Transform3D(0.93969, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.93969, -28, 1.295, -50)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Containers/Container8"]
+mesh = SubResource("container2")
+
+[node name="Shape" type="CollisionShape3D" parent="Containers/Container8"]
+shape = SubResource("container_shape")
+
+[node name="Container9" type="StaticBody3D" parent="Containers"]
+transform = Transform3D(0.86603, 0, -0.5, 0, 1, 0, 0.5, 0, 0.86603, 38, 1.295, -60)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Containers/Container9"]
+mesh = SubResource("container0")
+
+[node name="Shape" type="CollisionShape3D" parent="Containers/Container9"]
+shape = SubResource("container_shape")
+
+[node name="Container10" type="StaticBody3D" parent="Containers"]
+transform = Transform3D(0.70711, 0, 0.70711, 0, 1, 0, -0.70711, 0, 0.70711, 12, 1.295, -108)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Containers/Container10"]
+mesh = SubResource("container1")
+
+[node name="Shape" type="CollisionShape3D" parent="Containers/Container10"]
+shape = SubResource("container_shape")
+
+[node name="People" type="Node3D" parent="."]
+
+[node name="Human1" parent="People" instance=ExtResource("human")]
+transform = Transform3D(-0.93969, 0, -0.34202, 0, 1, 0, 0.34202, 0, -0.93969, 5.2, 0, -6)
+
+[node name="Human2" parent="People" instance=ExtResource("human")]
+transform = Transform3D(-0.86603, 0, 0.5, 0, 1, 0, -0.5, 0, -0.86603, 8.7, 0, -5.2)
+
+[node name="Human3" parent="People" instance=ExtResource("human")]
+transform = Transform3D(-0.34202, 0, -0.93969, 0, 1, 0, 0.93969, 0, -0.34202, 9.6, 0, -5.8)
+
+[node name="Human4" parent="People" instance=ExtResource("human")]
+transform = Transform3D(0.86603, 0, 0.5, 0, 1, 0, -0.5, 0, 0.86603, -8, 0, -14)
+
+[node name="Human5" parent="People" instance=ExtResource("human")]
+transform = Transform3D(-0.17365, 0, 0.98481, 0, 1, 0, -0.98481, 0, -0.17365, -9.2, 0, -14.6)
+
+[node name="Human6" parent="People" instance=ExtResource("human")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 17, 0, -5.5)
+
+[node name="Human7" parent="People" instance=ExtResource("human")]
+transform = Transform3D(0.5, 0, 0.86603, 0, 1, 0, -0.86603, 0, 0.5, -13, 0, 4)
+
+[node name="Human8" parent="People" instance=ExtResource("human")]
+transform = Transform3D(6.1232e-17, 0, 1, 0, 1, 0, -1, 0, 6.1232e-17, -17, 0, -26)
+
+[node name="Human9" parent="People" instance=ExtResource("human")]
+transform = Transform3D(-1.837e-16, 0, -1, 0, 1, 0, 1, 0, -1.837e-16, 18, 0, -30)
+
+[node name="Human10" parent="People" instance=ExtResource("human")]
+transform = Transform3D(0.98481, 0, 0.17365, 0, 1, 0, -0.17365, 0, 0.98481, 8, 0, -66)
+
+[node name="Human11" parent="People" instance=ExtResource("human")]
+transform = Transform3D(-0.98481, 0, -0.17365, 0, 1, 0, 0.17365, 0, -0.98481, -8, 0, -62)
+
+[node name="Human12" parent="People" instance=ExtResource("human")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3, 0, -100)
+
+[node name="Human13" parent="People" instance=ExtResource("human")]
+transform = Transform3D(-0.76604, 0, 0.64279, 0, 1, 0, -0.64279, 0, -0.76604, -12, 0, -46)
+
+[node name="Human14" parent="People" instance=ExtResource("human")]
+transform = Transform3D(0.25882, 0, 0.96593, 0, 1, 0, -0.96593, 0, 0.25882, 24, 0, -60)
+
+[node name="Lamps" type="Node3D" parent="."]
+
+[node name="Lamp1" parent="Lamps" instance=ExtResource("lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -16, 0, -20)
+
+[node name="Lamp2" parent="Lamps" instance=ExtResource("lamp")]
+transform = Transform3D(-1, 0, 1.2246e-16, 0, 1, 0, -1.2246e-16, 0, -1, 17, 0, -20)
+
+[node name="Lamp3" parent="Lamps" instance=ExtResource("lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -16, 0, -50)
+
+[node name="Lamp4" parent="Lamps" instance=ExtResource("lamp")]
+transform = Transform3D(-1, 0, 1.2246e-16, 0, 1, 0, -1.2246e-16, 0, -1, 17, 0, -50)
+
+[node name="Lamp5" parent="Lamps" instance=ExtResource("lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -16, 0, 20)
+
+[node name="Lamp6" parent="Lamps" instance=ExtResource("lamp")]
+transform = Transform3D(-1, 0, 1.2246e-16, 0, 1, 0, -1.2246e-16, 0, -1, 17, 0, 20)
+
+[node name="Lamp7" parent="Lamps" instance=ExtResource("lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -16, 0, -105)
+
+[node name="Lamp8" parent="Lamps" instance=ExtResource("lamp")]
+transform = Transform3D(-1, 0, 1.2246e-16, 0, 1, 0, -1.2246e-16, 0, -1, 17, 0, -105)
+
+[node name="Gear" parent="." instance=ExtResource("gear")]
+
+[node name="CameraRig" type="Node3D" parent="." node_paths=PackedStringArray("target", "sun", "world")]
+physics_interpolation_mode = 2
+script = ExtResource("camera")
+target = NodePath("../Gear")
+sun = NodePath("../Sun")
+world = NodePath("../WorldEnvironment")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+current = true
+near = 0.3
+far = 900.0
+
+[node name="Hud" type="CanvasLayer" parent="." node_paths=PackedStringArray("gear", "camera_rig")]
+script = ExtResource("hud")
+gear = NodePath("../Gear")
+camera_rig = NodePath("../CameraRig")
+
+[node name="Panel" type="PanelContainer" parent="Hud"]
+offset_left = 16.0
+offset_top = 16.0
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Help" type="Label" parent="Hud/Panel"]
+theme_override_fonts/font = SubResource("mono")
+theme_override_font_sizes/font_size = 15
+
+[node name="Status" type="Label" parent="Hud"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -40.0
+grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.1, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = SubResource("mono")
+theme_override_font_sizes/font_size = 16

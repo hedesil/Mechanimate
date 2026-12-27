@@ -1,0 +1,12 @@
+{
+  "name": "mechanimate",
+  "description": "Mechanimate: from a concept sheet to a bipedal mecha that walks in Godot",
+  "owner": { "name": "Hedesil" },
+  "plugins": [
+    {
+      "name": "mechanimate",
+      "source": "./plugins/mechanimate",
+      "description": "From a concept sheet to an original bipedal mecha that walks in Godot"
+    }
+  ]
+}

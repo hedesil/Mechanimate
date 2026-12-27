@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="vest"]
+albedo_color = Color(0.95, 0.42, 0.08, 1)
+
+[sub_resource type="StandardMaterial3D" id="dark"]
+albedo_color = Color(0.12, 0.14, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="skin"]
+albedo_color = Color(0.78, 0.56, 0.42, 1)
+
+[sub_resource type="BoxMesh" id="leg"]
+material = SubResource("dark")
+size = Vector3(0.16, 0.84, 0.18)
+
+[sub_resource type="CapsuleMesh" id="torso"]
+material = SubResource("vest")
+radius = 0.2
+height = 0.72
+
+[sub_resource type="CapsuleMesh" id="arm"]
+material = SubResource("vest")
+radius = 0.06
+height = 0.62
+
+[sub_resource type="SphereMesh" id="head"]
+material = SubResource("skin")
+radius = 0.12
+height = 0.26
+
+[node name="Human" type="Node3D"]
+
+[node name="LegL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0.42, 0)
+mesh = SubResource("leg")
+
+[node name="LegR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11, 0.42, 0)
+mesh = SubResource("leg")
+
+[node name="Torso" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.1, 0, 0, 0, 1, 0, 0, 0, 0.8, 0, 1.13, 0)
+mesh = SubResource("torso")
+
+[node name="ArmL" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.99, 0.12, 0, -0.12, 0.99, 0, 0, 0, 1, -0.29, 1.12, 0)
+mesh = SubResource("arm")
+
+[node name="ArmR" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.99, -0.12, 0, 0.12, 0.99, 0, 0, 0, 1, 0.29, 1.12, 0)
+mesh = SubResource("arm")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
+mesh = SubResource("head")
