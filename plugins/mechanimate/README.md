@@ -12,7 +12,7 @@ you drive it. You approve three things: the look, the motion and the game.
 | `animate-mecha` | Posture, weight and clips |
 | `mecha-to-godot` | Playable scene, automatic tests, how it feels to drive |
 
-The agent `mecha-critic` compares renders with the sheet and changes nothing. The agent `mecha-godot` runs the Godot tests and corrects driving numbers on Sonnet, a cheaper model; modelling, animation and the critic use the model of your session.
+The agent `mecha-critic` compares renders with the sheet and changes nothing. The agent `mecha-godot` runs the Godot tests and corrects driving numbers on Sonnet, a cheaper model; modelling, animation and the critic use the model of your session. Tested with Claude Opus 5.6 at medium effort on three complete machines; Sonnet 5.6 did the Godot stage of one of them, in its own session, before this agent existed. Other models are untested.
 Once it is in Godot, a double click on `play.cmd` in the machine folder opens the game.
 After you approve the look and the motion, Claude offers to go on in a new conversation, which costs less; `notes.md` in the machine folder carries the job over.
 

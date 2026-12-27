@@ -24,7 +24,7 @@ BASTION, 11 m, was made with an early version of this plugin (0.2.0) from the sh
 | Godot | 4.8, standard, not .NET | the playable scene |
 | ffmpeg | any | only videos |
 
-The plugin installs none of them. A whole machine is a long job of several conversations and uses a good part of a Claude plan.
+The plugin installs none of them.
 
 ## What is AI and what is not
 
@@ -38,6 +38,18 @@ The plugin installs none of them. A whole machine is a long job of several conve
 No image-to-3D model is involved: the machine is readable code and numbers that you can edit by hand. Once those files exist, you can rebuild the machine without Claude, and the same files with the same program versions should give the same machine. Asking Claude twice for the same sheet will give two different machines.
 
 You decide what is good: the look, the motion and the game all wait for your approval.
+
+## Models, conversations and cost
+
+The only AI the plugin uses is Claude, through your own Claude Code: no other AI service and no extra API keys. The concept sheet is yours and can come from anywhere; the one of BASTION was made in ChatGPT with GPT-6.2 Sol at medium effort.
+
+- **Tested with:** Claude Opus 5.6 at medium effort for modelling, animation and reviews, on three complete machines. Claude Sonnet 5.6 did the Godot stage of one of them. Other models are untested.
+- **Your conversation** does the modelling and the animation, with the model you have chosen.
+- **`mecha-critic`** is a subagent that compares the renders with the sheet without knowing how the machine was made. It uses the model of your conversation.
+- **`mecha-godot`** is a subagent that runs the Godot tests and adjusts the driving. It always uses Sonnet, to spend less. It is new and has not yet been used on a complete machine.
+- **New conversations:** after you approve the look, and again after the motion, Claude offers to go on in a new one, which costs less. The machine's `notes.md` carries the job over.
+
+**It is not cheap.** Opus is a large model, and a whole machine takes several conversations and a good part of a Claude plan. The plugin is tuned to spend less where quality does not suffer: scripts do the repeated work, Claude reads the library in small pieces, and the Godot stage goes to a cheaper model. What you get at the end is a finished mecha, walking in a Godot scene and under your control.
 
 ## Install
 
