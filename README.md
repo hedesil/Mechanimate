@@ -26,6 +26,19 @@ BASTION, 11 m, was made with an early version of this plugin (0.2.0) from the sh
 
 The plugin installs none of them. A whole machine is a long job of several conversations and uses a good part of a Claude plan.
 
+## What is AI and what is not
+
+| Claude (AI) | Scripts (no AI) |
+|---|---|
+| Reads the concept sheet and estimates its proportions | Build the Blender model, skeleton and joints from those files |
+| Writes two files: `mecha.json` (measurements, posture, motion settings) and `shape.py` (the shapes) | Generate the 14 clips from the motion settings |
+| Looks at the renders, compares them with the sheet and corrects | Measure the machine and block the export if a check fails |
+| Adds custom parts or mechanics when a design needs them | Export the `.glb`, create the Godot scene and test it |
+
+No image-to-3D model is involved: the machine is readable code and numbers that you can edit by hand. Once those files exist, you can rebuild the machine without Claude, and the same files with the same program versions should give the same machine. Asking Claude twice for the same sheet will give two different machines.
+
+You decide what is good: the look, the motion and the game all wait for your approval.
+
 ## Install
 
 In a terminal opened in your project:
